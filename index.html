@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>沪语学堂 - 上海话学习平台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <span class="logo-icon">🏮</span>
+        <div>
+          <span class="logo-text">沪语学堂</span>
+          <span class="logo-sub">上海话学习平台</span>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#home" class="nav-link active" data-section="home">首页</a>
+        <a href="#films" class="nav-link" data-section="films">影视库</a>
+        <a href="#learn" class="nav-link" data-section="learn">基础学习</a>
+        <a href="#phrasebook" class="nav-link" data-section="phrasebook">常用词句</a>
+        <a href="#about" class="nav-link" data-section="about">关于</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle">☰</button>
+    </div>
+  </header>
+
+  <!-- 主内容 -->
+  <main id="main">
+
+    <!-- 首页 -->
+    <section id="home" class="section active">
+      <div class="hero">
+        <div class="hero-content">
+          <h1>学上海话，从影视开始</h1>
+          <p>收录市面上最全的上海话影视作品，沉浸式学习沪语，感受海派文化魅力</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="showSection('films')">浏览影视库</button>
+            <button class="btn btn-outline" onclick="showSection('learn')">开始学习</button>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <span class="stat-num" id="totalFilms">0</span>
+            <span class="stat-label">部影视作品</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">5</span>
+            <span class="stat-label">大分类</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">200+</span>
+            <span class="stat-label">常用词句</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 分类快捷入口 -->
+      <div class="container">
+        <h2 class="section-title">影视分类</h2>
+        <div class="category-grid" id="categoryGrid"></div>
+      </div>
+
+      <!-- 精选推荐 -->
+      <div class="container">
+        <h2 class="section-title">精选推荐</h2>
+        <div class="film-grid" id="featuredGrid"></div>
+      </div>
+    </section>
+
+    <!-- 影视库 -->
+    <section id="films" class="section">
+      <div class="container">
+        <h2 class="section-title">上海话影视作品库</h2>
+
+        <!-- 搜索 & 筛选 -->
+        <div class="toolbar">
+          <input type="text" id="searchInput" class="search-input" placeholder="搜索影片名称、导演、演员..." />
+          <div class="filters">
+            <select id="categoryFilter" class="filter-select">
+              <option value="">全部分类</option>
+              <option value="电影">电影</option>
+              <option value="电视剧">电视剧</option>
+              <option value="喜剧">喜剧/滑稽戏</option>
+              <option value="纪录片">纪录片</option>
+              <option value="综艺">综艺</option>
+            </select>
+            <select id="eraFilter" class="filter-select">
+              <option value="">全部年代</option>
+              <option value="1940">1940s-1950s</option>
+              <option value="1960">1960s-1970s</option>
+              <option value="1980">1980s</option>
+              <option value="1990">1990s</option>
+              <option value="2000">2000s</option>
+              <option value="2010">2010s</option>
+              <option value="2020">2020s</option>
+            </select>
+            <select id="sortFilter" class="filter-select">
+              <option value="year-desc">最新优先</option>
+              <option value="year-asc">最早优先</option>
+              <option value="name">按名称</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="result-info" id="resultInfo"></div>
+        <div class="film-grid" id="filmGrid"></div>
+      </div>
+    </section>
+
+    <!-- 基础学习 -->
+    <section id="learn" class="section">
+      <div class="container">
+        <h2 class="section-title">上海话基础学习</h2>
+
+        <div class="learn-tabs">
+          <button class="tab-btn active" data-tab="pronunciation">声调与发音</button>
+          <button class="tab-btn" data-tab="grammar">语法特点</button>
+          <button class="tab-btn" data-tab="numbers">数字</button>
+          <button class="tab-btn" data-tab="daily">日常用语</button>
+        </div>
+
+        <div id="learnContent"></div>
+      </div>
+    </section>
+
+    <!-- 词句手册 -->
+    <section id="phrasebook" class="section">
+      <div class="container">
+        <h2 class="section-title">上海话常用词句</h2>
+        <div class="phrase-search">
+          <input type="text" id="phraseSearch" class="search-input" placeholder="搜索词句或中文含义..." />
+        </div>
+        <div class="phrase-categories" id="phraseCategories"></div>
+        <div class="phrase-list" id="phraseList"></div>
+      </div>
+    </section>
+
+    <!-- 关于 -->
+    <section id="about" class="section">
+      <div class="container about-container">
+        <h2 class="section-title">关于沪语学堂</h2>
+        <div class="about-content">
+          <div class="about-card">
+            <div class="about-icon">🏮</div>
+            <h3>项目介绍</h3>
+            <p>沪语学堂致力于收录并整理市面上所有以上海话为主要语言的影视作品，帮助学习者通过地道的影视内容学习沪语，感受海派文化的独特魅力。</p>
+          </div>
+          <div class="about-card">
+            <div class="about-icon">🎬</div>
+            <h3>影视收录原则</h3>
+            <p>收录标准：影片中主要对白使用上海话（沪语），包括电影、电视剧、滑稽戏、纪录片、综艺节目等各类型影视作品，时间跨度从1940年代至今。</p>
+          </div>
+          <div class="about-card">
+            <div class="about-icon">📚</div>
+            <h3>学习方法建议</h3>
+            <p>推荐学习路径：先从基础发音入手，再通过经典影视（如《孽债》《股票风波》）熟悉日常表达，配合词句手册强化记忆，循序渐进掌握沪语。</p>
+          </div>
+          <div class="about-card">
+            <div class="about-icon">🤝</div>
+            <h3>数据说明</h3>
+            <p>本站收录数据来源于公开资料整理，如有遗漏或错误欢迎反馈。上海话是吴语太湖片的重要方言，保护和传承沪语是我们共同的责任。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 影片详情弹窗 -->
+  <div id="filmModal" class="modal hidden">
+    <div class="modal-backdrop" onclick="closeModal()"></div>
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2024 沪语学堂 · 上海话学习平台 · 保护方言，传承文化</p>
+      <p class="footer-sub">阿拉上海人，讲上海闲话 🏮</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
